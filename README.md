@@ -10,7 +10,7 @@
 > Authors: Cristian Angelini, **Riccardo Caruso** (Lead Developer), Francesco Salvagnin
 
 > **December 2026 revision.** The original group project compared its forecasts with a simulated series, not with a real benchmark.
-> Riccardo Caruso corrected the code and added the forecast evaluation in `macro_forecast.py`. Any mistake in the revision is his, not his co-authors'.
+> The code was corrected, and the forecast evaluation in `macro_forecast.py` added, with AI support for Riccardo Caruso. His co-authors did not take part in the revision.
 > See [Corrections](#corrections).
 
 ---
@@ -25,7 +25,7 @@ RMSE relative to the benchmark; above 1 means worse than the benchmark:
 | CPI | Average change of the last 12 months | 1.04 | 0.90 (p = 0.56) |
 | Industrial production | No change | 1.08 | 1.10 (p = 0.02, worse) |
 | Unemployment | No change | 1.06 | 1.38 |
-| Share prices, daily and monthly | No change | 0.99 to 1.01, none significant | not tested |
+| Share prices, daily and monthly | No change | One step ahead: 0.99 to 1.01, none significant | not tested |
 
 ![CPI forecasts 12 months ahead](Comparison/cpi_12_months.png)
 
