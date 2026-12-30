@@ -90,7 +90,7 @@ Time.Series/
 | Asset | Type | Frequency |
 |---|---|---|
 | Nikkei 225 | Market Index | Daily & Monthly |
-| Nippon Telecommunication | Large-cap Equity | Daily & Monthly |
+| Nippon Telephone (9425.T, now ReYuu Japan) | Small-cap Equity | Daily & Monthly |
 | Sony | Large-cap Equity | Daily & Monthly |
 | Keyence | Large-cap Equity | Daily & Monthly |
 | Toyota | Large-cap Equity | Daily & Monthly |
@@ -126,7 +126,7 @@ Time.Series/
 - **ACF and PACF** visual inspection for order identification
 - **BIC grid search** across all (p, d, q) combinations
 - First-differenced financial returns → **ARIMA(0,1,0) White Noise**, consistent with EMH (Fama, 1970)
-- **Ljung-Box test** on the residuals of the selected model: no autocorrelation at 5% (10 lags), except daily returns of Nippon Telecommunication (p = 0.03)
+- **Ljung-Box test** on the residuals of the selected model: no autocorrelation at 5% (10 lags), except daily returns of Nippon Telephone (p = 0.03)
 
 ### Assignment 5 — ARIMA Forecasting
 - One-step out-of-sample forecasts for all series
@@ -139,7 +139,7 @@ Time.Series/
 
 ### Assignment 7 — Volatility Modelling (Squared Log Returns)
 - ARMA modelling on **squared log returns** as a volatility proxy
-- Results: ARMA(1,1) for most series; AR(4) for Nippon Tel; ARMA(1,2) for Nikkei
+- Results: ARMA(1,1) for most series; AR(4) for Nippon Telephone; ARMA(1,2) for Nikkei
 - Some autocorrelation remains in the residuals (Ljung-Box rejects at 20 lags for most series), so these models do not capture all of it
 - Squared returns exhibit autocorrelation → volatility is **predictable** even when returns are not
 - Findings motivate future implementation of **GARCH/ARCH** models
@@ -191,6 +191,7 @@ All output plots are saved automatically to the corresponding subdirectories (`D
 | Percentage changes of the bond yield, which crosses zero | Differences |
 | ADF table of daily log prices overwritten by that of squared returns | Separate files |
 | Bond yield described as nominal | It is the real yield |
+| `Nippon_tel` described as the large telecom group NTT | The prices match Nippon Telephone Inc. (9425.T), a small mobile phone retailer; the data are unchanged |
 
 ---
 
