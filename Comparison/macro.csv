@@ -1,0 +1,36 @@
+Model,Series,Horizon,Forecasts,RMSE,Relative RMSE,DM p-value
+Last 12 months,CPI,1,64,0.2753,1.0000,
+Phillips curve,CPI,1,64,0.2826,1.0267,0.4684
+Drift,CPI,1,64,0.2829,1.0276,0.6800
+AR (BIC),CPI,1,64,0.2868,1.0419,0.4193
+2% target,CPI,1,64,0.2920,1.0607,0.3957
+No change,CPI,1,64,0.2946,1.0702,0.4089
+"ARMA(1,1) in levels",CPI,1,64,0.3046,1.1064,0.1438
+AR (BIC) + tax,CPI,1,64,0.3171,1.1521,0.1797
+Same month last year,CPI,1,64,0.3645,1.3241,0.0196
+AR (BIC),CPI,12,53,1.5177,0.8986,0.5596
+Drift,CPI,12,53,1.5180,0.8988,0.5602
+Phillips curve,CPI,12,53,1.6135,0.9554,0.7605
+No change,CPI,12,53,1.6800,0.9947,0.9732
+Last 12 months,CPI,12,53,1.6889,1.0000,
+AR (BIC) + tax,CPI,12,53,1.7499,1.0361,0.8403
+2% target,CPI,12,53,1.8069,1.0699,0.8682
+"ARMA(1,1) in levels",CPI,12,53,1.8586,1.1005,0.5958
+No change,Industrial production,1,64,3.3676,1.0000,
+Drift,Industrial production,1,64,3.3877,1.0060,0.0824
+Last 12 months,Industrial production,1,64,3.5220,1.0458,0.2188
+AR (BIC),Industrial production,1,64,3.6307,1.0781,0.1634
+Same month last year,Industrial production,1,64,3.9090,1.1608,0.1745
+No change,Industrial production,12,53,8.0461,1.0000,
+Drift,Industrial production,12,53,8.7182,1.0835,0.0329
+AR (BIC),Industrial production,12,53,8.8766,1.1032,0.0231
+Last 12 months,Industrial production,12,53,13.1886,1.6391,0.2236
+No change,Unemployment,1,64,0.1237,1.0000,
+Drift,Unemployment,1,64,0.1259,1.0174,0.4561
+AR (BIC),Unemployment,1,64,0.1309,1.0577,0.4664
+Last 12 months,Unemployment,1,64,0.1322,1.0683,0.0688
+Same month last year,Unemployment,1,64,0.2043,1.6506,0.0001
+No change,Unemployment,12,53,0.3513,1.0000,
+Drift,Unemployment,12,53,0.4727,1.3456,0.2749
+AR (BIC),Unemployment,12,53,0.4848,1.3802,0.2833
+Last 12 months,Unemployment,12,53,0.5940,1.6910,0.0403

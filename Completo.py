@@ -47,6 +47,8 @@ r_d[1:].to_excel(os.path.join('Daily', 'Percentage Return.xlsx'))
 r_m = 100 * (log_equities_m - log_equities_m.shift(1))
 r_m[1:].to_excel(os.path.join('Monthly', 'Percentage Return.xlsx'))
 r_e = 100 * ((economics.iloc[:, 1:] - economics.iloc[:, 1:].shift(1)) / economics.iloc[:, 1:].shift(1))
+# Interest and unemployment rates are already percentages (the real yield also crosses zero): use differences
+r_e[['Japan_gvt_10y', 'unp_rate']] = economics[['Japan_gvt_10y', 'unp_rate']].diff()
 r_e[1:].to_excel(os.path.join('Economics', 'Percentage Return.xlsx'))
 
 # Generate descriptive statistics, skewness, kurtosis and save results to Excel Files 
@@ -55,8 +57,8 @@ fun.save_return_description(r_m, labels_equity, 'Monthly', 'monthly_return_descr
 fun.save_return_description(r_e, labels_economics, 'Economics', 'economics_return_description.xlsx')
 
 # Calculate Jarque-Bera test statistics and p-values 
-jarque_bera_r_d = fun.calculate_jarque_bera(log_equities_d)
-jarque_bera_r_m = fun.calculate_jarque_bera(log_equities_m)
+jarque_bera_r_d = fun.calculate_jarque_bera(r_d)
+jarque_bera_r_m = fun.calculate_jarque_bera(r_m)
 jarque_bera_r_e = fun.calculate_jarque_bera(r_e)
 
 # Create directory if it doesn't exist
@@ -145,20 +147,17 @@ model_results_e_not, best_order_e_not = fun.estimate_arma_model_new(p_e_short, l
 # Forecast for non-stationarity level
 forecast_result_daily_not = fun.forecast_time_series(log_equities_d, labels_not_d, forecast_periods_daily, best_order_d_not, 'Daily', 'Log-Prices', 'Non-Stationarity')
 forecast_result_monthly_not = fun.forecast_time_series(log_equities_m, labels_not_m, forecast_periods_monthly, best_order_m_not, 'Monthly', 'Log-Prices', 'Non-Stationarity')
-forecast_result_economics_not = fun.forecast_time_series(r_e[1:], labels_not_e, forecast_periods_monthly, best_order_e_not, 'Economics', 'Price', 'Non-Stationarity')
+forecast_result_economics_not = fun.forecast_time_series(P_e[1:], labels_not_e, forecast_periods_monthly, best_order_e_not, 'Economics', 'Price', 'Non-Stationarity')
 
-# Compare forecast with Random Walk
-fun.compare_forecast_rw(labels_not_d, forecast_result_daily_not, forecast_periods_daily, 123, 'Daily', 'Comparing', 'Log-Prices')
-fun.compare_forecast_rw(labels_not_m, forecast_result_monthly_not, forecast_periods_monthly, 123, 'Monthly', 'Comparing', 'Log-Prices')
-fun.compare_forecast_rw(labels_not_e, forecast_result_economics_not, forecast_periods_monthly, 123, 'Economics', 'Comparing', 'Log-Prices')
+# The comparison with the random walk and the other benchmarks is in macro_forecast.py
 
 # Square log returns, estimate arma and make forecast
 r_d_square = r_d ** 2
 r_d_square[1:].to_excel(os.path.join('Daily', 'Percentage Return - Square.xlsx'))
 r_d_short_square = r_d_square.iloc[:2585].copy()
 
-BIC_d_df_square = fun.calculate_BIC(r_d_short_square[1:], labels_equity, 22, 'Daily')
-adf_result_d_square, r_d_unit_root_square = fun.perform_adf_test(r_d_short_square[1:], BIC_d_df_square, labels_equity, 0.05, 22, 'Daily')
+BIC_d_df_square = fun.calculate_BIC(r_d_short_square[1:], labels_equity, 22, 'Daily', type='Square First Difference')
+adf_result_d_square, r_d_unit_root_square = fun.perform_adf_test(r_d_short_square[1:], BIC_d_df_square, labels_equity, 0.05, 22, 'Daily', type='Square First Difference')
 
 labels_check_d_fd_square, labels_not_d_fd_square = fun.stationarity_not(adf_result_d_square)
 

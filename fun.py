@@ -93,7 +93,7 @@ def calculate_BIC(data, labels, maxlag, folder_name, type = 'Normal'):
 
 # Augmented Dickey-Fuller
 def adf_test(data, maxlag, regression):
-    ret = adfuller(data, maxlag=maxlag, regression=regression)
+    ret = adfuller(data, maxlag=maxlag, regression=regression, autolag='BIC')
     return [ret[0], ret[1], ret[2], ret[3]]
  
 def perform_adf_test(p_short, BIC_df, labels_equity, conf, freq, folder_name, type = 'Normal'):
@@ -199,7 +199,7 @@ def estimate_arma_model_new(data, labels_check, lags_acf_pacf, folder_name, type
         all_results.append(best_results)
 
         # Find residuals and compute Ljung Box
-        residuals = results.resid
+        residuals = best_results.resid
         lb_residuals = acorr_ljungbox(residuals, lags=lags_acf_pacf)
 
         # Compute ACF and PACF of residuals
@@ -210,8 +210,8 @@ def estimate_arma_model_new(data, labels_check, lags_acf_pacf, folder_name, type
         acf_pacf_residuals = pd.DataFrame({'ACF': acf_residuals, 'PACF': pacf_residuals})
         
         # Take Standard Error and t-statistics
-        std_e = results.bse
-        t_stat = results.tvalues
+        std_e = best_results.bse
+        t_stat = best_results.tvalues
         parameters = pd.concat([std_e, t_stat], axis=1, keys=['Standard Error', 't-statistics'])
 
         # Store ARMA model results
@@ -246,28 +246,21 @@ def forecast_time_series(data: pd.DataFrame, labels_check, forecast_periods: int
     df_forecasts = {}
 
     for equity in labels_check:
-        forecast = np.zeros([forecast_periods,1])
-        mod = sm.tsa.ARIMA(data[equity][:-forecast_periods-1], order=order[equity], trend='n')
-        result = mod.fit()
-        forecast[0,0] = result.forecast(steps=1)
-        std_e = np.zeros([forecast_periods,1])
-        residual_variance = result.sse/np.size(result.resid)
-        std_e[0,0] = np.sqrt(residual_variance)
-        
+        forecast = np.zeros(forecast_periods)
+        lower_ci = np.zeros(forecast_periods)
+        upper_ci = np.zeros(forecast_periods)
+        # The order was chosen with a constant, so the forecast needs the same constant
+        trend = 'c' if order[equity][1] == 0 else 'n'
         periods = len(data) - forecast_periods
 
-    # We begin from 0 because periods variable is total - periods of forecast and we need to start from here
-        for ii in range(0, forecast_periods):
-            m = periods + ii
-            mod_roll = sm.tsa.ARIMA(data[equity][:m], order=order[equity], trend='n')
-            result_roll = mod_roll.fit()
-            forecast[ii,0] = result_roll.forecast(steps=1)
-            residual_variance_roll = result_roll.sse/np.size(result_roll.resid)
-            std_e[ii,0] = np.sqrt(residual_variance_roll)
+        # One-step forecasts: the model is estimated again each time on all past data
+        for ii in range(forecast_periods):
+            result = ARIMA(data[equity].to_numpy()[:periods + ii], order=order[equity], trend=trend).fit()
+            step = result.get_forecast(steps=1)
+            forecast[ii] = step.predicted_mean[0]
+            lower_ci[ii], upper_ci[ii] = step.conf_int(alpha=0.05)[0]
 
         t = np.arange(periods, periods+forecast_periods)
-        upper_ci = forecast + 1.96 * std_e
-        lower_ci = forecast - 1.96 * std_e
 
     # Create dataframe for with values and save it to Excel File
         forecast_df = pd.DataFrame({
@@ -298,41 +291,3 @@ def forecast_time_series(data: pd.DataFrame, labels_check, forecast_periods: int
         # Store DataFrame with own name
         df_forecasts[equity] = forecast_df
     return df_forecasts
-
-def RW(n, seed):
-    x = 0
-    y = 0  
-    position_x = [0] #Start from the origin
-    position_y = [0]
-    np.random.seed(seed)
-    for i in range (1,n):
-        step = np.random.uniform(0,1) #Choose steps randombly 0 or 1
-        if step > 0.5:
-            x += 1
-            y += 1
-            position_x.append(x)
-            position_y.append(y)
-        elif step < 0.5:
-            x += 1
-            y -= 1
-            position_x.append(x)
-            position_y.append(y)
-    return [position_x,position_y]
-
-
-# Compare forecast with Random Walk
-def compare_forecast_rw(labels_not, forecast_df_not, forecast_periods, seed: int, folder_name: int, type: str, check = 'Non-Stationarity'):
-    forecast_folder = os.path.join(folder_name, 'Forecast', check, type)
-    os.makedirs(forecast_folder, exist_ok=True)
-    
-    for equity in labels_not:
-        plt.plot(forecast_df_not[equity].index, forecast_df_not[equity]['Forecast'], 'r--', label=f'Forecast - {equity}')
-        plt.plot(forecast_df_not[equity].index, RW(forecast_periods,seed)[1], 'b', label= "Random Walk")
-        plt.plot(forecast_df_not[equity].index, forecast_df_not[equity]['True Value'], 'k-', label='True Value')
-
-        plt.legend()
-        plt.xlabel('Time')
-        plt.ylabel('Return')
-        plt.title(f"{equity}")
-        plt.savefig(os.path.join(forecast_folder, f'{equity}.png'), dpi=300)
-        plt.close()

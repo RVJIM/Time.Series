@@ -1,0 +1,25 @@
+Frequency,Series,Model,Relative RMSE,DM p-value
+daily,Nippon_tel,Drift,1.0002,0.5630
+daily,Nippon_tel,AR (BIC),1.0002,0.5630
+daily,fast_retailing,Drift,0.9993,0.5515
+daily,fast_retailing,AR (BIC),0.9993,0.5515
+daily,keyence,Drift,1.0022,0.3085
+daily,keyence,AR (BIC),1.0022,0.3085
+daily,sony,Drift,1.0021,0.3996
+daily,sony,AR (BIC),1.0021,0.3996
+daily,toyota,Drift,0.9998,0.8915
+daily,toyota,AR (BIC),0.9998,0.8915
+daily,NIKKEI,Drift,0.9999,0.9632
+daily,NIKKEI,AR (BIC),0.9999,0.9632
+monthly,Nippon_tel,Drift,1.0096,0.0915
+monthly,Nippon_tel,AR (BIC),1.0096,0.0915
+monthly,fast_retailing,Drift,0.9987,0.9398
+monthly,fast_retailing,AR (BIC),0.9987,0.9398
+monthly,keyence,Drift,1.0014,0.9613
+monthly,keyence,AR (BIC),1.0014,0.9613
+monthly,sony,Drift,1.0017,0.9628
+monthly,sony,AR (BIC),1.0017,0.9628
+monthly,toyota,Drift,0.9865,0.3648
+monthly,toyota,AR (BIC),0.9865,0.3648
+monthly,NIKKEI,Drift,0.9999,0.9958
+monthly,NIKKEI,AR (BIC),0.9999,0.9958
